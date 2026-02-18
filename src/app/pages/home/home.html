@@ -1,0 +1,30 @@
+<div class="container mt-4">
+  <h2 class="mb-4">Listado de Series</h2>
+
+  <div class="table-responsive">
+    <table class="table table-hover table-bordered">
+      <thead class="table-dark">
+        <tr>
+          <th>Título</th>
+          <th>Canal</th>
+          <th>Puntuación</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of series; track item.id) {
+          <tr>
+            <td>{{ item.title }}</td>
+            <td>{{ item.channel }}</td>
+            <td>
+              <span class="badge bg-primary">{{ item.rating }} / 10</span>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="3" class="text-center">Cargando series o lista vacía...</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

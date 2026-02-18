@@ -1,0 +1,29 @@
+<div class="container mt-4">
+  <div class="card shadow-sm p-4">
+    <h2 class="mb-4">Nueva Serie</h2>
+    
+    <form [formGroup]="seriesForm" (ngSubmit)="onSubmit()">
+      <div class="mb-3">
+        <label class="form-label">Título de la serie</label>
+        <input type="text" formControlName="title" class="form-control" placeholder="Ej: Stranger Things">
+        @if (seriesForm.get('title')?.invalid && seriesForm.get('title')?.touched) {
+          <small class="text-danger">El título debe tener al menos 3 letras.</small>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Canal o Plataforma</label>
+        <input type="text" formControlName="channel" class="form-control" placeholder="Ej: Netflix">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Puntuación (0 al 10)</label>
+        <input type="number" formControlName="rating" class="form-control">
+      </div>
+
+      <button type="submit" [disabled]="seriesForm.invalid" class="btn btn-success w-100">
+        Guardar Serie
+      </button>
+    </form>
+  </div>
+</div>
